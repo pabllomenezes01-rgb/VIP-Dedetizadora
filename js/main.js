@@ -295,18 +295,29 @@
 
     var hamburger = document.getElementById("hamburger");
     var mobileNav = document.getElementById("mobileNav");
-    hamburger.addEventListener("click", function () {
-      var open = mobileNav.classList.toggle("is-open");
+
+    function setMobileNavOpen(open) {
+      mobileNav.classList.toggle("is-open", open);
       hamburger.classList.toggle("is-active", open);
       hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+      hamburger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
       document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    hamburger.addEventListener("click", function () {
+      setMobileNavOpen(!mobileNav.classList.contains("is-open"));
     });
+
     mobileNav.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
-        mobileNav.classList.remove("is-open");
-        hamburger.classList.remove("is-active");
-        document.body.style.overflow = "";
+        setMobileNavOpen(false);
       });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !mobileNav.classList.contains("is-open")) return;
+      setMobileNavOpen(false);
+      hamburger.focus();
     });
   }
 
